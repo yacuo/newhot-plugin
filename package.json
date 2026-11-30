@@ -1,0 +1,86 @@
+{
+  "name": "dsh-plugin-newhot",
+  "version": "0.1.0",
+  "description": "NewHot AI news index for DeepSeek Harness — browse the last 7 days of AI updates in the sidebar; details open on newhot.org.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NewHot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yacuo/newhot-plugin.git"
+  },
+  "homepage": "https://newhot.org",
+  "bugs": {
+    "url": "https://github.com/yacuo/newhot-plugin/issues"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "newhot",
+    "ai-news",
+    "news",
+    "index"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client",
+    "src",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test",
+    "check": "npm run typecheck && npm test && npm run build",
+    "dev": "bash ops/start-dev.sh",
+    "stop": "bash ops/stop-dev.sh"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "@types/react": "18.3.31",
+    "react": "18.3.1",
+    "tsdown": "0.22.14",
+    "tsx": "^4.19.0",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  }
+}

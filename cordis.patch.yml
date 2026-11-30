@@ -1,0 +1,4 @@
+# dsh bundle patch: inserts the NewHot news panel into a profile's layer stack.
+- insert:
+    - id: dsh-plugin-newhot
+      name: 'dsh-plugin-newhot'
